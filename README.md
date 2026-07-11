@@ -14,7 +14,7 @@
 
         ```bash
         python -m pip install -e .
-        python -m mcp_tool_call_sequence_risk_linter_20260711.cli examples/tool-calls.json --fail-on high
+        python -m mcp_tool_call_sequence_risk_linter_20260711.cli examples/tool-calls.json --fail-on high --format text
         ```
 
         ## Example
