@@ -27,6 +27,10 @@ python -m mcp_tool_call_sequence_risk_linter_20260711.cli examples/tool-calls.js
 # high: secret read followed by network-capable tool
 ```
 
+Shell-style command arguments are scanned for common network egress commands
+such as `curl`, `wget`, and `Invoke-WebRequest`, so a single shell call that
+reads `.env` and posts it out is also flagged.
+
         ## Self-check
 
         ```bash

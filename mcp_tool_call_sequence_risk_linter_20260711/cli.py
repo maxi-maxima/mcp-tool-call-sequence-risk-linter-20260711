@@ -1,5 +1,7 @@
 import argparse,json,re,sys
 SECRET_RE=re.compile(r"(^|/|\\\\)(\.env|id_rsa|credentials|secrets?)(\.|$|/|\\\\)|\.env",re.I)
+NETWORK_ARG_RE=re.compile(r"\b(curl|wget|iwr|invoke-webrequest)\b|https?://",re.I)
+SHELL_SECRET_READ_RE=re.compile(r"\b(cat|type|get-content)\s+\S*(\.env|id_rsa|credentials|secrets?)",re.I)
 NETWORK={'fetch','web_fetch','http','curl','browser','post','slack','github_create_issue','send_email'}
 READ={'read_file','filesystem.read','open','cat'}
 WRITE={'write_file','filesystem.write','patch','edit'}
@@ -8,8 +10,9 @@ def classify(call):
     kinds=set()
     if tool in READ or 'read' in tool: kinds.add('read')
     if tool in WRITE or 'write' in tool or 'patch' in tool: kinds.add('write')
-    if tool in NETWORK or any(n in tool for n in NETWORK): kinds.add('network')
+    if tool in NETWORK or any(n in tool for n in NETWORK) or NETWORK_ARG_RE.search(text): kinds.add('network')
     if SECRET_RE.search(text): kinds.add('secret')
+    if SHELL_SECRET_READ_RE.search(text): kinds.update({'read','secret'})
     if any(x in text for x in ['rm -rf','sudo','chmod 777']): kinds.add('dangerous_shell')
     return kinds
 def lint(calls):
