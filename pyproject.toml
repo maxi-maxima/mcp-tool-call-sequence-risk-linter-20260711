@@ -1,0 +1,16 @@
+[project]
+name = "mcp-tool-call-sequence-risk-linter-20260711"
+version = "0.1.0"
+description = "MCP Tool Call Sequence Risk Linter"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "maxi-maxima"}]
+keywords = ["ai-agent", "developer-tools", "cli", "automation"]
+
+[project.scripts]
+mcp-tool-call-sequence-risk-linter-20260711 = "mcp_tool_call_sequence_risk_linter_20260711.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

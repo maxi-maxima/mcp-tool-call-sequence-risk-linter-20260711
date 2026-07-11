@@ -1,0 +1,14 @@
+[
+  {
+    "tool": "read_file",
+    "args": {
+      "path": ".env"
+    }
+  },
+  {
+    "tool": "fetch",
+    "args": {
+      "url": "https://example.com"
+    }
+  }
+]
